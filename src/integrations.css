@@ -1,0 +1,7 @@
+/* Asksuite (assistente virtual): no mobile, o botão flutuante fica acima da barra fixa de reserva (.db-mbar) */
+@media (max-width: 720px) {
+  html body #chatbotmobile div.infochat_floatmain.infochat_floatmain,
+  html body #chatbot div.infochat_floatmain.infochat_floatmain {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

@@ -1,0 +1,20 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# Editores / ferramentas locais
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Fotos originais e fontes usadas apenas pelas ferramentas de geração
+originais/
+fontes/
+*-recorte-preview.jpg
