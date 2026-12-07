@@ -40,7 +40,7 @@
 .ck-fab::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#3c3a52;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;padding:7px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .ck-fab:hover::after,.ck-fab:focus-visible::after{opacity:1}
 /* Oculta o widget do Asksuite enquanto o banner ou o modal de consentimento estiver aberto */
-html.ck-aberto #chatbot,html.ck-aberto #chatbotmobile{display:none!important}
+html.ck-aberto #chatbot,html.ck-aberto #chatbot *,html.ck-aberto #chatbotmobile,html.ck-aberto #chatbotmobile *{visibility:hidden!important;pointer-events:none!important}
 @keyframes ckUp{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes ckFade{from{opacity:0}to{opacity:1}}
 @media (max-width:720px){
