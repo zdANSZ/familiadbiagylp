@@ -194,21 +194,34 @@
 <section id="cuidado" class="db-sec db-cuidado">
 <svg class="db-cloud db-drift" viewBox="0 0 251 101" style="width:420px;left:-120px;bottom:60px;opacity:.5" aria-hidden="true"><use href="#dbC" fill="url(#dbGold)"></use></svg>
 <svg class="db-cloud db-drift2" viewBox="0 0 251 101" style="width:300px;right:4%;top:30px;opacity:.45" aria-hidden="true"><use href="#dbC" fill="url(#dbGoldR)"></use></svg>
-<div class="db-wrap db-cuidado-grid">
+<div class="db-wrap">
+<div class="db-cuidado-head">
 <div class="rv-head">
 <span class="db-eyebrow"><svg viewBox="21.4 -0.6 29.2 19.6" aria-hidden="true"><use href="#dbLeafO"></use></svg>Em qualquer uma das casas</span>
 <h2 class="db-h2" style="margin-top: 16px">O cuidado D'Biagy nas duas pousadas</h2>
 <p class="db-quote">Aqui você chega como hóspede e se sente em casa.</p>
-<a class="db-btn db-btn--verde" style="margin-top: 32px" href="#reservar">Escolher datas</a>
 </div>
-<div class="db-benefits rv-grid" style="perspective: 900px">
-<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9">
-<div class="db-ben">
+<a class="db-btn db-btn--verde" href="#reservar">Escolher datas</a>
+</div>
+<div class="db-jan {{janCls}}" ref="{{janRef}}" onMouseMove="{{janHold}}" onMouseLeave="{{janFree}}">
+<div class="db-jan-win rv-img" onPointerDown="{{janDown}}" onPointerUp="{{janUp}}" onPointerCancel="{{janCancel}}">
+<div class="db-jan-ph">
+<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9"><img src="{{b.img}}" alt="{{b.alt}}" class="{{b.imgCls}}" loading="lazy" draggable="false"></sc-for>
+<div class="db-jan-cap">{{janCap}}</div>
+<div class="db-jan-dots" aria-hidden="true"><sc-for list="{{beneficios}}" as="b"><i class="{{b.cls}}"></i></sc-for></div>
+</div>
+<svg class="db-jan-ring" viewBox="0 0 480 590" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M 6 590 L 6 240 A 234 234 0 0 1 474 240 L 474 590" pathLength="9" vector-effect="non-scaling-stroke"></path><path class="fg" d="M 6 590 L 6 240 A 234 234 0 0 1 474 240 L 474 590" pathLength="9" vector-effect="non-scaling-stroke" style="stroke-dasharray: {{janDash}}"></path></svg>
+<span class="db-jan-count" aria-live="polite">{{janNum}} <small>/ {{janTot}}</small></span>
+</div>
+<div class="db-jan-list" role="tablist" aria-label="Diferenciais das pousadas" ref="{{janListRef}}">
+<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9"><button type="button" role="tab" class="db-jan-it {{b.cls}}" aria-selected="{{b.on}}" aria-label="{{b.t}}" onClick="{{b.pick}}">
 <div class="db-shield"><svg viewBox="0 0 640 512" aria-hidden="true"><g transform="{{b.tx}}"><path d="{{b.d}}"></path></g></svg></div>
 <h4>{{b.t}}</h4>
 <p>{{b.x}}</p>
+<div class="db-jan-tm" aria-hidden="true"><span></span></div>
+</button></sc-for>
 </div>
-</sc-for>
+<div class="db-jan-txt" aria-hidden="true"><h4>{{janCap}}</h4><p>{{janTxt}}</p></div>
 </div>
 </div>
 </section>
@@ -341,6 +354,22 @@
 <div class="db-72"><b>72h</b><span>de fermentação longa em cada massa, feita à mão</span></div>
 <div class="db-forno-chips"><span>Dentro da D'Biagy Raízes</span><span>Aberta aos hóspedes das duas pousadas</span></div>
 <a class="db-btn db-btn--terra" style="margin-top: 32px" href="https://familiadbiagy.com.br/forneria-d-biagy/">Conheça a Forneria</a>
+</div>
+<div class="db-pz-wrap">
+<div class="db-pz-head rv-head">
+<div><span class="db-eyebrow">Saindo do forno</span><h3>As pizzas da casa</h3></div>
+<div class="db-pz-nav"><a class="db-link" href="https://cardapio-web-five.vercel.app/" target="_blank" rel="noopener">Ver cardápio completo <span>→</span></a>
+<button type="button" class="db-arrow" aria-label="Pizzas anteriores" disabled="{{pzStart}}" onClick="{{prevPz}}"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z"></path></svg></button>
+<button type="button" class="db-arrow" aria-label="Próximas pizzas" disabled="{{pzEnd}}" onClick="{{nextPz}}"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z"></path></svg></button></div>
+</div>
+<div class="db-pz" ref="{{pzRef}}" onScroll="{{onPzScroll}}">
+<sc-for list="{{pizzas}}" as="z" hint-placeholder-count="8"><article class="db-pz-card">
+<div class="db-pz-ph"><img src="{{z.img}}" alt="{{z.alt}}" loading="lazy"><sc-if value="{{z.tag}}"><span class="db-pz-tag">{{z.tag}}</span></sc-if></div>
+<h4>{{z.n}}</h4>
+<p>{{z.d}}</p>
+</article></sc-for>
+</div>
+<div class="db-pz-ctl"><div class="db-track" aria-hidden="true"><span class="db-thumb" style="left: {{pzL}}; width: {{pzW}}"></span></div><span class="db-count">{{pzCount}}</span></div>
 </div>
 </div>
 </section>

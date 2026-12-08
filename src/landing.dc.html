@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pousadas D'Biagy no Capivari</title>
+<script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
@@ -155,16 +156,47 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 .db-match{position:absolute;top:-14px;right:28px;background:var(--ouro);color:#0a2e25;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(122,99,39,.9)}
 /* cuidado */
 .db-cuidado{background:var(--papel)}
-.db-cuidado-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:64px;align-items:start;position:relative;z-index:2}
 .db-quote{font-family:var(--f-dest);font-style:italic;font-weight:300;font-size:28px;line-height:1.3;color:var(--v6);margin-top:28px;max-width:20ch}
-.db-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.db-ben{position:relative;padding:26px 22px 24px;border-radius:22px;background:rgba(255,253,247,.82);backdrop-filter:blur(4px);box-shadow:0 0 0 1px rgba(178,151,77,.22);transition:transform .35s,box-shadow .35s;transform-style:preserve-3d}
-.db-ben:hover{transform:translateY(-6px) rotateX(4deg);box-shadow:0 28px 44px -26px rgba(9,74,59,.55),0 0 0 1px rgba(178,151,77,.4)}
 .db-shield{width:64px;height:72px;border-radius:12px 12px 50% 50% / 12px 12px 64% 64%;background:linear-gradient(90deg,var(--v6) 0 50%,var(--v9) 50% 100%);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 10px rgba(0,0,0,.18),0 3px 0 #052e24,0 16px 22px -12px rgba(9,74,59,.75);transition:transform .35s}
-.db-ben:hover .db-shield{transform:translateZ(24px) rotateY(-12deg)}
 .db-shield svg{width:30px;height:30px;fill:var(--creme);filter:drop-shadow(0 2px 1px rgba(0,0,0,.3));margin-top:-6px}
-.db-ben h4{font-size:19px;color:var(--v9);margin-top:18px;line-height:1.2}
-.db-ben p{font-size:14.5px;color:var(--tinta2);margin-top:6px;line-height:1.5}
+.db-cuidado-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;position:relative;z-index:2}
+.db-cuidado-head .db-quote{margin-top:18px;max-width:none;font-size:24px}
+/* Diferenciais: janela em arco. A foto troca dentro do arco e o contorno dourado marca o progresso entre os itens */
+.db-jan{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:88px;align-items:center;margin-top:56px;position:relative;z-index:2}
+.db-jan-win{position:relative;aspect-ratio:480/590;width:100%;touch-action:pan-y;user-select:none}
+.db-jan-ph{position:absolute;inset:22px;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--v9);box-shadow:0 46px 70px -36px rgba(9,74,59,.6)}
+.db-jan-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(100% 0 0 0)}
+.db-jan-ph img.is-prev{opacity:1;clip-path:inset(0 0 0 0);z-index:1}
+.db-jan-ph img.is-on{opacity:1;clip-path:inset(0 0 0 0);z-index:2;transition:clip-path .95s cubic-bezier(.7,0,.2,1);animation:dbJanZoom 7s ease-out both}
+@keyframes dbJanZoom{from{scale:1.08}to{scale:1}}
+.db-jan-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:90px 34px 28px;background:linear-gradient(180deg,transparent,rgba(9,74,59,.88));color:var(--creme);font-family:var(--f-dest);font-style:italic;font-size:19px;line-height:1.3}
+.db-jan-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.db-jan-ring path{fill:none;stroke-linecap:round}
+.db-jan-ring .bg{stroke:rgba(178,151,77,.3);stroke-width:1.5}
+.db-jan-ring .fg{stroke:var(--ouro);stroke-width:3;transition:stroke-dasharray .9s cubic-bezier(.7,0,.2,1)}
+.db-jan-count{position:absolute;right:-8px;top:6%;z-index:4;background:var(--v9);color:var(--creme);font-family:var(--f-tit);font-weight:600;font-size:22px;line-height:1;padding:12px 18px;border-radius:999px;font-variant-numeric:tabular-nums;box-shadow:0 14px 24px -14px rgba(9,74,59,.8)}
+.db-jan-count small{font-size:15px;opacity:.6}
+.db-jan-list{display:flex;flex-direction:column}
+.db-jan-it{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center;width:100%;padding:13px 0;border:0;border-bottom:1px solid rgba(178,151,77,.32);background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.db-jan-it .db-shield{width:38px;height:42px;opacity:.5;grid-row:span 3;align-self:start;transition:width .45s,height .45s,opacity .45s}
+.db-jan-it .db-shield svg{width:18px;height:18px;margin-top:-4px}
+.db-jan-it h4{font-size:19px;font-weight:500;color:var(--v9);opacity:.6;line-height:1.2;margin:0;align-self:center;transition:font-size .45s,opacity .45s}
+.db-jan-it p,.db-jan-it .db-jan-tm{grid-column:2;max-height:0;opacity:0;overflow:hidden;margin:0;transition:max-height .5s,opacity .5s,margin .5s}
+.db-jan-it p{font-size:16px;line-height:1.55;color:var(--tinta2)}
+.db-jan-tm{height:2px;background:rgba(178,151,77,.25);border-radius:2px;position:relative}
+.db-jan-tm span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ouro);border-radius:2px}
+.db-jan-it:hover h4{opacity:.9}
+.db-jan-it:focus-visible{outline:3px solid var(--terra);outline-offset:4px}
+.db-jan-it.is-on{padding:20px 0 22px}
+.db-jan-it.is-on .db-shield{width:58px;height:64px;opacity:1}
+.db-jan-it.is-on .db-shield svg{width:26px;height:26px}
+.db-jan-it.is-on h4{font-size:28px;font-weight:600;opacity:1}
+.db-jan-it.is-on p{max-height:120px;opacity:1;margin-top:8px}
+.db-jan-it.is-on .db-jan-tm{max-height:2px;opacity:1;margin-top:16px;overflow:visible}
+.db-jan.is-auto .db-jan-it.is-on .db-jan-tm span{animation:dbJanTm 6s linear both}
+.db-jan.is-paused .db-jan-it.is-on .db-jan-tm span{animation-play-state:paused}
+@keyframes dbJanTm{from{width:0}to{width:100%}}
+.db-jan-txt,.db-jan-dots{display:none}
 /* acomodações */
 .db-acom{background:var(--creme)}
 .db-acom-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
@@ -259,6 +291,30 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 .db-72 span{font-size:15px;line-height:1.45;color:#e3cfc0;max-width:22ch}
 .db-forno-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .db-forno-chips span{font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(201,122,86,.18);border:1px solid rgba(201,122,86,.45);color:#f6dccb}
+/* Forneria: carrossel com as pizzas da casa (fotos e receitas do cardápio digital) */
+.db-pz-wrap{grid-column:1/-1;margin-top:20px;position:relative;z-index:2}
+.db-pz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 24px;flex-wrap:wrap}
+.db-pz-head h3{font-size:clamp(26px,2.6vw,34px);color:#fbeee2;margin:10px 0 0;line-height:1.1}
+.db-pz-nav{display:flex;align-items:center;gap:12px}
+.db-pz-nav .db-link{color:#e0a37f;margin-right:12px}
+.db-pz-nav .db-link:hover{color:#f6dccb}
+.db-forno .db-arrow{border-color:rgba(224,163,127,.6);color:#f6dccb}
+.db-forno .db-arrow:hover{background:#c97a56;border-color:#c97a56;color:#fff}
+.db-forno .db-arrow:disabled{background:transparent;color:#f6dccb}
+.db-pz{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,calc((100% - 72px) / 4));gap:24px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 8px}
+.db-pz::-webkit-scrollbar{display:none}
+.db-pz-card{scroll-snap-align:start;border-radius:20px;overflow:hidden;background:rgba(255,240,225,.045);box-shadow:0 0 0 1px rgba(224,163,127,.22);transition:box-shadow .3s,translate .3s}
+.db-pz-card:hover{translate:0 -4px;box-shadow:0 0 0 1px rgba(224,163,127,.5),0 30px 40px -28px rgba(0,0,0,.8)}
+.db-pz-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#3a2219}
+.db-pz-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .6s}
+.db-pz-card:hover .db-pz-ph img{scale:1.05}
+.db-pz-tag{position:absolute;left:14px;top:14px;background:#c97a56;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.db-pz-card h4{font-size:21px;color:#fbeee2;margin:0;padding:18px 20px 0;line-height:1.2}
+.db-pz-card p{font-size:14px;line-height:1.55;color:#d9c3b2;margin:0;padding:6px 20px 22px}
+.db-pz-ctl{display:flex;align-items:center;gap:16px;margin-top:24px}
+.db-pz-ctl .db-track{max-width:none;background:rgba(224,163,127,.2)}
+.db-pz-ctl .db-thumb{background:#e0a37f}
+.db-pz-ctl .db-count{color:#e0a37f}
 .db-btn--terra{background:var(--terra);color:#24130c}
 .db-btn--terra:hover{background:#d88a66;color:#24130c}
 /* avaliações */
@@ -351,18 +407,49 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 .db .db-rl-photo{width:56px;height:72px;flex:none;box-shadow:0 0 0 3px var(--creme)}
 /* responsivo */
 @media (max-width:1100px){
+.db-jan{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px}
+.db-pz{grid-auto-columns:minmax(240px,calc((100% - 48px) / 3))}
+
 .db-nav{display:none}
 .db-burger{display:grid}
 .db-hero-grid{grid-template-columns:minmax(0,1fr);padding-bottom:190px}
 .db-stage{height:740px;max-width:620px;width:100%;margin:0 auto}
 .db-book-card{grid-template-columns:repeat(3,minmax(0,1fr))}
 .db-duo,.db-rank{grid-template-columns:minmax(0,1fr)}
-.db-cuidado-grid,.db-rota-grid,.db-forno-grid,.db-faq-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+.db-rota-grid,.db-forno-grid,.db-faq-grid{grid-template-columns:minmax(0,1fr);gap:44px}
 .db-alt{display:none}
 .db-addr{position:static;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}
 .db-suites{grid-auto-columns:minmax(260px,calc((100% - 44px) / 3))}
 }
 @media (max-width:720px){
+.db-cuidado-head .db-btn{display:none}
+.db-cuidado-head .db-quote{font-size:21px}
+.db-jan{grid-template-columns:minmax(0,1fr);gap:0;margin-top:32px}
+.db-jan-win{aspect-ratio:auto;height:440px}
+.db-jan-ph{inset:0;border-radius:999px 999px 18px 18px;box-shadow:0 0 0 3px var(--papel),0 0 0 4.5px rgba(178,151,77,.7),0 30px 50px -30px rgba(9,74,59,.6)}
+.db-jan-ring,.db-jan-cap{display:none}
+.db-jan-count{right:14px;top:auto;bottom:16px;font-size:17px;padding:9px 14px}
+.db-jan-count small{font-size:12px}
+.db-jan-dots{display:flex;position:absolute;left:20px;bottom:30px;z-index:4;gap:6px}
+.db-jan-dots i{width:6px;height:6px;border-radius:6px;background:rgba(245,238,210,.55);transition:width .3s}
+.db-jan-dots i.is-on{width:22px;background:var(--creme)}
+.db-jan-ph::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;z-index:3;background:linear-gradient(180deg,transparent,rgba(9,74,59,.6))}
+.db-jan-list{flex-direction:row;gap:10px;overflow-x:auto;scrollbar-width:none;margin:22px -24px 0;padding:6px 24px 12px;scroll-snap-type:x proximity}
+.db-jan-list::-webkit-scrollbar{display:none}
+.db-jan-it,.db-jan-it.is-on{display:block;width:auto;flex:none;padding:0;border:0;scroll-snap-align:center}
+.db-jan-it h4,.db-jan-it p,.db-jan-it .db-jan-tm{display:none}
+.db-jan-it .db-shield,.db-jan-it.is-on .db-shield{width:46px;height:51px}
+.db-jan-it .db-shield{opacity:.45;scale:.88;transition:opacity .3s,scale .3s}
+.db-jan-it.is-on .db-shield{opacity:1;scale:1}
+.db-jan-it .db-shield svg,.db-jan-it.is-on .db-shield svg{width:21px;height:21px}
+.db-jan-txt{display:block;margin-top:8px;min-height:118px}
+.db-jan-txt h4{font-size:25px;color:var(--v9);line-height:1.2;margin:0}
+.db-jan-txt p{font-size:15.5px;color:var(--tinta2);margin-top:6px;line-height:1.55}
+.db-pz-wrap{margin-top:16px}
+.db-pz{grid-auto-columns:80%;gap:16px;margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;scroll-padding:0 24px}
+.db-pz-head .db-arrow{display:none}
+.db-pz-nav .db-link{margin-right:0}
+
 .db{font-size:16px}
 .db-sec{padding-block:84px}
 .db-top-in{gap:12px;min-height:66px}.db-top-in img{height:36px}
@@ -395,12 +482,6 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 .db-book-card{grid-template-columns:repeat(2,minmax(0,1fr))}
 .db-book-card .db-field:first-child,.db-book-card .db-btn{grid-column:1 / -1}
 .db-house{padding:22px}
-.db-benefits{grid-template-columns:minmax(0,1fr);gap:10px}
-.db-ben{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 16px}
-.db .db-ben .db-shield{width:52px;height:58px;grid-row:span 2}
-.db-ben .db-shield svg{width:24px;height:24px}
-.db .db-ben h4{margin-top:0;font-size:17px}
-.db .db-ben p{margin-top:2px;font-size:14px}
 .db-route{aspect-ratio:.8}
 .db-start{width:110px;height:140px}
 .db-start-lbl{left:calc(2% + 55px)}
@@ -587,21 +668,34 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 <section id="cuidado" class="db-sec db-cuidado">
 <svg class="db-cloud db-drift" viewBox="0 0 251 101" style="width:420px;left:-120px;bottom:60px;opacity:.5" aria-hidden="true"><use href="#dbC" fill="url(#dbGold)"></use></svg>
 <svg class="db-cloud db-drift2" viewBox="0 0 251 101" style="width:300px;right:4%;top:30px;opacity:.45" aria-hidden="true"><use href="#dbC" fill="url(#dbGoldR)"></use></svg>
-<div class="db-wrap db-cuidado-grid">
+<div class="db-wrap">
+<div class="db-cuidado-head">
 <div class="rv-head">
 <span class="db-eyebrow"><svg viewBox="21.4 -0.6 29.2 19.6" aria-hidden="true"><use href="#dbLeafO"></use></svg>Em qualquer uma das casas</span>
 <h2 class="db-h2" style="margin-top: 16px">O cuidado D'Biagy nas duas pousadas</h2>
 <p class="db-quote">Aqui você chega como hóspede e se sente em casa.</p>
-<a class="db-btn db-btn--verde" style="margin-top: 32px" href="#reservar">Escolher datas</a>
 </div>
-<div class="db-benefits rv-grid" style="perspective: 900px">
-<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9">
-<div class="db-ben">
+<a class="db-btn db-btn--verde" href="#reservar">Escolher datas</a>
+</div>
+<div class="db-jan {{janCls}}" ref="{{janRef}}" onMouseMove="{{janHold}}" onMouseLeave="{{janFree}}">
+<div class="db-jan-win rv-img" onPointerDown="{{janDown}}" onPointerUp="{{janUp}}" onPointerCancel="{{janCancel}}">
+<div class="db-jan-ph">
+<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9"><img src="{{b.img}}" alt="{{b.alt}}" class="{{b.imgCls}}" loading="lazy" draggable="false"></sc-for>
+<div class="db-jan-cap">{{janCap}}</div>
+<div class="db-jan-dots" aria-hidden="true"><sc-for list="{{beneficios}}" as="b"><i class="{{b.cls}}"></i></sc-for></div>
+</div>
+<svg class="db-jan-ring" viewBox="0 0 480 590" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M 6 590 L 6 240 A 234 234 0 0 1 474 240 L 474 590" pathLength="9" vector-effect="non-scaling-stroke"></path><path class="fg" d="M 6 590 L 6 240 A 234 234 0 0 1 474 240 L 474 590" pathLength="9" vector-effect="non-scaling-stroke" style="stroke-dasharray: {{janDash}}"></path></svg>
+<span class="db-jan-count" aria-live="polite">{{janNum}} <small>/ {{janTot}}</small></span>
+</div>
+<div class="db-jan-list" role="tablist" aria-label="Diferenciais das pousadas" ref="{{janListRef}}">
+<sc-for list="{{beneficios}}" as="b" hint-placeholder-count="9"><button type="button" role="tab" class="db-jan-it {{b.cls}}" aria-selected="{{b.on}}" aria-label="{{b.t}}" onClick="{{b.pick}}">
 <div class="db-shield"><svg viewBox="0 0 640 512" aria-hidden="true"><g transform="{{b.tx}}"><path d="{{b.d}}"></path></g></svg></div>
 <h4>{{b.t}}</h4>
 <p>{{b.x}}</p>
+<div class="db-jan-tm" aria-hidden="true"><span></span></div>
+</button></sc-for>
 </div>
-</sc-for>
+<div class="db-jan-txt" aria-hidden="true"><h4>{{janCap}}</h4><p>{{janTxt}}</p></div>
 </div>
 </div>
 </section>
@@ -735,6 +829,22 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 <div class="db-forno-chips"><span>Dentro da D'Biagy Raízes</span><span>Aberta aos hóspedes das duas pousadas</span></div>
 <a class="db-btn db-btn--terra" style="margin-top: 32px" href="https://familiadbiagy.com.br/forneria-d-biagy/">Conheça a Forneria</a>
 </div>
+<div class="db-pz-wrap">
+<div class="db-pz-head rv-head">
+<div><span class="db-eyebrow">Saindo do forno</span><h3>As pizzas da casa</h3></div>
+<div class="db-pz-nav"><a class="db-link" href="https://cardapio-web-five.vercel.app/" target="_blank" rel="noopener">Ver cardápio completo <span>→</span></a>
+<button type="button" class="db-arrow" aria-label="Pizzas anteriores" disabled="{{pzStart}}" onClick="{{prevPz}}"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z"></path></svg></button>
+<button type="button" class="db-arrow" aria-label="Próximas pizzas" disabled="{{pzEnd}}" onClick="{{nextPz}}"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z"></path></svg></button></div>
+</div>
+<div class="db-pz" ref="{{pzRef}}" onScroll="{{onPzScroll}}">
+<sc-for list="{{pizzas}}" as="z" hint-placeholder-count="8"><article class="db-pz-card">
+<div class="db-pz-ph"><img src="{{z.img}}" alt="{{z.alt}}" loading="lazy"><sc-if value="{{z.tag}}"><span class="db-pz-tag">{{z.tag}}</span></sc-if></div>
+<h4>{{z.n}}</h4>
+<p>{{z.d}}</p>
+</article></sc-for>
+</div>
+<div class="db-pz-ctl"><div class="db-track" aria-hidden="true"><span class="db-thumb" style="left: {{pzL}}; width: {{pzW}}"></span></div><span class="db-count">{{pzCount}}</span></div>
+</div>
 </div>
 </section>
 
@@ -861,7 +971,7 @@ font-family:var(--f-txt);font-size:17px;line-height:1.6;color:var(--tinta);backg
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { perfil: null, tab: 'raizes', faq: 0, px: 0, py: 0, z: 1.25, mx: 0, my: 0, drag: false, tl: 0, tw: 0.6, atStart: true, atEnd: false, idx: 1, canScroll: false, menu: false };
+    this.state = { perfil: null, tab: 'raizes', faq: 0, px: 0, py: 0, z: 1.25, mx: 0, my: 0, drag: false, tl: 0, tw: 0.6, atStart: true, atEnd: false, idx: 1, canScroll: false, menu: false, ben: 0, benPrev: -1, janAuto: false, janHold: false, pzl: 0, pzw: 0.5, pzStart: true, pzEnd: false, pzIdx: 1 };
     this._raf = null;
     this._mraf = null;
     this._drag = null;
@@ -909,6 +1019,49 @@ class Component extends DCLogic {
       if ((doc || self) !== this.state.canScroll) this.setState({ canScroll: doc || self });
     };
     this.suitesRef = (el) => { this._suites = el; };
+    // Diferenciais: avança sozinho a cada 6 s enquanto a seção está visível; pausa com o mouse em cima; uma escolha manual reinicia a contagem
+    this.janRef = (el) => {
+      if (el === this._jan) return;
+      if (this._janIO) { this._janIO.disconnect(); this._janIO = null; }
+      this._jan = el;
+      if (!el || !window.IntersectionObserver) return;
+      this._janIO = new IntersectionObserver(([en]) => { this._janVis = en.isIntersecting; this.janTick(); }, { threshold: 0.35 });
+      this._janIO.observe(el);
+    };
+    this.janListRef = (el) => { this._janList = el; };
+    this.janGo = (i, manual) => {
+      const n = 9, cur = this.state.ben;
+      const nx = ((i % n) + n) % n;
+      if (nx === cur) return;
+      if (manual) { clearInterval(this._janInt); this._janInt = null; }
+      this.setState({ ben: nx, benPrev: cur }, () => { this.janScrollTab(); if (manual) this.janTick(); });
+    };
+    this.janScrollTab = () => {
+      const l = this._janList;
+      if (!l || l.scrollWidth <= l.clientWidth + 2) return;
+      const it = l.children[this.state.ben];
+      if (it) l.scrollTo({ left: it.offsetLeft - (l.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    this.janTick = () => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const run = !!this._janVis && !this.state.janHold && !reduce && document.visibilityState !== 'hidden';
+      if (!run) { clearInterval(this._janInt); this._janInt = null; }
+      else if (!this._janInt) this._janInt = setInterval(() => {
+        this.janGo(this.state.ben + 1);
+      }, 6000);
+      if (run !== this.state.janAuto) this.setState({ janAuto: run });
+    };
+    this.pzRef = (el) => { this._pz = el; };
+    this.measurePz = () => {
+      const el = this._pz; if (!el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const w = el.scrollWidth ? el.clientWidth / el.scrollWidth : 1;
+      const p = max > 0 ? el.scrollLeft / max : 0;
+      const card = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width : 1;
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const pzIdx = Math.min(el.children.length, Math.round(el.scrollLeft / (card + gap)) + 1);
+      this.setState({ pzw: Math.min(1, w), pzl: (1 - Math.min(1, w)) * p, pzStart: el.scrollLeft < 4, pzEnd: el.scrollLeft > max - 4, pzIdx });
+    };
     this.measure = () => {
       const el = this._suites; if (!el) return;
       const max = el.scrollWidth - el.clientWidth;
@@ -920,7 +1073,10 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
-    this._t = setTimeout(() => { this.measure(); this.checkScroll(); }, 300);
+    this._t = setTimeout(() => { this.measure(); this.measurePz(); this.checkScroll(); }, 300);
+    window.addEventListener('resize', this.measurePz);
+    this.onVis = () => this.janTick();
+    document.addEventListener('visibilitychange', this.onVis);
     window.addEventListener('resize', this.measure);
     window.addEventListener('resize', this.checkScroll);
     // Revelação: o IntersectionObserver só é ativado no primeiro evento de scroll
@@ -964,6 +1120,10 @@ class Component extends DCLogic {
     clearTimeout(this._t);
     window.removeEventListener('resize', this.measure);
     window.removeEventListener('resize', this.checkScroll);
+    window.removeEventListener('resize', this.measurePz);
+    document.removeEventListener('visibilitychange', this.onVis);
+    clearInterval(this._janInt);
+    if (this._janIO) this._janIO.disconnect();
     this.mapRef(null);
   }
   renderVals() {
@@ -982,17 +1142,35 @@ class Component extends DCLogic {
     };
     // Ícones Font Awesome normalizados para viewBox 0 0 640 512 e centralizados via translate
     const center = (vb) => `translate(${(640 - Number(vb.split(' ')[2])) / 2} 0)`;
+    const PZ = { 'dbiagy-premium': 'assets/img/forneria-pizza-dbiagy-premium.webp', 'margherita-dbiagy': 'assets/img/forneria-pizza-margherita-dbiagy.webp', 'dbiagy-raizes': 'assets/img/forneria-pizza-dbiagy-raizes.webp', 'parma-al-limone': 'assets/img/forneria-pizza-parma-al-limone.webp', 'vila-capivari': 'assets/img/forneria-pizza-vila-capivari.webp', 'dmantiqueira': 'assets/img/forneria-pizza-dmantiqueira.webp', 'brie-geleia-pimenta': 'assets/img/forneria-pizza-brie-geleia-pimenta.webp', 'vila-inglesa': 'assets/img/forneria-pizza-vila-inglesa.webp' };
     const ben = [
-      ['cheers','Boas-vindas especiais','Água saborizada, comidinhas e espumante no check-in'],
-      ['coffee','Café da manhã até 12h','Sem pressa para começar o dia'],
-      ['bed','Abertura de cama','Todas as noites, tudo pronto para o seu descanso'],
-      ['temp','Conforto térmico','Suítes com calefação, isolamento acústico e piso aquecido no banheiro'],
-      ['gym','Academia 24h','Para manter a rotina durante a viagem'],
-      ['bike','Bicicletas elétricas','Para explorar o Capivari'],
-      ['ev','Estacionamento gratuito','Privativo, com recarga para carros elétricos e híbridos'],
-      ['heart','Pacotes românticos','Decoração e mimos especiais'],
-      ['signs','Rota D’Biagy','Curadoria de passeios, restaurantes e transfers']
-    ].map(([k, t, x]) => ({ tx: center(I[k][0]), d: I[k][1], t, x }));
+      ['cheers', 'Boas-vindas especiais', 'Água saborizada, comidinhas e espumante no check-in', 'assets/img/premium-fachada-noite.webp', 'Entrada da D’Biagy Premium com jardim e fontes'],
+      ['coffee', 'Café da manhã até 12h', 'Sem pressa para começar o dia', 'assets/img/premium-suite-master-varanda.jpg', 'Varanda de suíte com mesa e vista para o Capivari'],
+      ['bed', 'Abertura de cama', 'Todas as noites, tudo pronto para o seu descanso', 'assets/img/premium-suite-master.jpg', 'Suíte com cama arrumada e enxoval branco'],
+      ['temp', 'Conforto térmico', 'Suítes com calefação, isolamento acústico e piso aquecido no banheiro', 'assets/img/raizes-suite-lareira.jpg', 'Suíte da D’Biagy Raízes com lareira'],
+      ['gym', 'Academia 24h', 'Para manter a rotina durante a viagem', 'assets/img/premium-suite-luxo.jpg', 'Suíte da D’Biagy Premium'],
+      ['bike', 'Bicicletas elétricas', 'Para explorar o Capivari sem pressa', 'assets/img/raizes-fachada-rua.jpg', 'Rua do Capivari em frente à D’Biagy Raízes'],
+      ['ev', 'Estacionamento gratuito', 'Privativo, com recarga para carros elétricos e híbridos', 'assets/img/premium-fachada.jpg', 'Fachada da D’Biagy Premium'],
+      ['heart', 'Pacotes românticos', 'Decoração e mimos especiais para datas especiais', 'assets/img/raizes-suite-hidromassagem.jpg', 'Suíte com banheira de hidromassagem'],
+      ['signs', 'Rota D’Biagy', 'Curadoria de passeios, restaurantes e transfers', 'assets/img/raizes-noite.png', 'D’Biagy Raízes iluminada à noite']
+    ].map(([k, t, x, img, alt], i) => ({
+      tx: center(I[k][0]), d: I[k][1], t, x, img, alt,
+      on: i === s.ben ? 'true' : 'false',
+      cls: i === s.ben ? 'is-on' : '',
+      imgCls: i === s.ben ? 'is-on' : (i === s.benPrev ? 'is-prev' : ''),
+      pick: () => this.janGo(i, true)
+    }));
+    const pz = [
+      ['dbiagy-premium', "D'Biagy Premium", 'Mortadela italiana, stracciatella, pesto de manjericão, pistache e mel da Mantiqueira.', 'Assinatura da casa'],
+      ['margherita-dbiagy', "Margherita D'Biagy", 'Mozzarela de búfala, tomate confit, pesto de manjericão e parmesão.', ''],
+      ['dbiagy-raizes', "D'Biagy Raízes", 'Mozzarela de búfala, tomate confit, parma fatiado, rúcula baby e grana padano.', ''],
+      ['parma-al-limone', 'Parma al Limone', 'Stracciatella, parma e raspas de limão siciliano.', ''],
+      ['vila-capivari', 'Vila Capivari', 'Pepperoni, stracciatella, manjericão e mel apimentado.', ''],
+      ['dmantiqueira', "D'Mantiqueira", 'Queijo de cabra, pesto de rúcula e crispy de parma.', ''],
+      ['brie-geleia-pimenta', 'Brie & Geleia de Pimenta', 'Queijo brie, geleia de pimenta e farofa de bacon.', ''],
+      ['vila-inglesa', 'Vila Inglesa', 'Scamorza defumada, lombo defumado, geleia de pimenta e crocante de parma.', '']
+    ].map(([f, n, d, tag]) => ({ img: PZ[f], alt: `Pizza ${n} da Forneria D'Biagy`, n, d, tag }));
+
 
     const perfisBase = [
       { id: 'familia', label: 'Crianças' },
@@ -1158,6 +1336,28 @@ class Component extends DCLogic {
       premiumCls: fit ? (fit.main === 'p' ? 'is-match' : 'is-alt') : '',
       chipHint: fit ? 'As duas casas recebem você; veja o que cada uma oferece para esta viagem.' : 'Escolha uma opção e veja como cada pousada recebe você.',
       beneficios: ben,
+      janRef: this.janRef, janListRef: this.janListRef,
+      janCls: `${s.janAuto ? 'is-auto' : ''} ${s.janHold ? 'is-paused' : ''}`,
+      janCap: ben[s.ben].t, janTxt: ben[s.ben].x,
+      janNum: String(s.ben + 1).padStart(2, '0'), janTot: String(ben.length).padStart(2, '0'),
+      janDash: `${s.ben + 1} 9`,
+      janHold: () => { if (!this.state.janHold && window.matchMedia && window.matchMedia('(hover: hover)').matches) this.setState({ janHold: true }, () => this.janTick()); },
+      janFree: () => { if (this.state.janHold) this.setState({ janHold: false }, () => this.janTick()); },
+      janDown: (e) => { this._janX = e.clientX; this._janY = e.clientY; },
+      janUp: (e) => {
+        if (this._janX == null) return;
+        const dx = e.clientX - this._janX, dy = e.clientY - this._janY;
+        this._janX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.janGo(this.state.ben + (dx < 0 ? 1 : -1), true);
+      },
+      janCancel: () => { this._janX = null; },
+      pizzas: pz, pzRef: this.pzRef,
+      onPzScroll: () => this.measurePz(),
+      prevPz: () => { const el = this._pz; if (el) el.scrollBy({ left: -el.clientWidth * 0.8, behavior: 'smooth' }); },
+      nextPz: () => { const el = this._pz; if (el) el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' }); },
+      pzL: `${(s.pzl * 100).toFixed(1)}%`, pzW: `${(s.pzw * 100).toFixed(1)}%`,
+      pzStart: s.pzStart, pzEnd: s.pzEnd,
+      pzCount: `${String(Math.min(s.pzIdx, pz.length)).padStart(2, '0')} / ${String(pz.length).padStart(2, '0')}`,
       tabR: isR ? 'is-on' : '', tabP: isR ? '' : 'is-on',
       tabROn: isR, tabPOn: !isR,
       showR: () => { if (this._suites) this._suites.scrollLeft = 0; this.setState({ tab: 'raizes' }, () => setTimeout(this.measure, 60)); },

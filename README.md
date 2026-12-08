@@ -156,11 +156,11 @@ Props (`window.LANDING_PROPS`, valores padrão definidos em `data-props` no font
 | `#inicio`       | Hero                           | Título, CTAs de reserva, fachadas em moldura de arco com recorte (pop-out) e paralaxe |
 | `#reservar`     | Barra de reserva               | Pousada, datas, adultos e crianças                                    |
 | `#pousadas`     | Qual D'Biagy combina           | Seletor de perfil (Crianças, Meu amor, Pais ou avós, Amigos) e cards das duas pousadas |
-| `#cuidado`      | O cuidado D'Biagy              | 9 benefícios com ícones em formato de brasão                          |
+| `#cuidado`      | O cuidado D'Biagy              | Janela em arco: 9 diferenciais com foto, brasão, troca automática e contador |
 | `#acomodacoes`  | Suítes                         | Abas Raízes/Premium, carrossel com setas, contador e barra de progresso |
 | `#localizacao`  | Localização                    | Mapa 3D do Capivari (OpenStreetMap), pins das pousadas, endereços     |
 | `#rota`         | Rota D'Biagy                   | Trajeto ilustrado (desktop) e linha do tempo (mobile)                 |
-| `#forneria`     | Forneria D'Biagy               | Foto em arco de forno, destaque das 72 h de fermentação               |
+| `#forneria`     | Forneria D'Biagy               | Foto em arco de forno, 72 h de fermentação e carrossel com as pizzas da casa |
 | `#avaliacoes`   | Avaliações                     | Ranking Tripadvisor, prêmios e menção na mídia                        |
 | `#duvidas`      | Perguntas frequentes           | Acordeão e atalhos de WhatsApp                                        |
 | —               | CTA final e rodapé             | Reserva, endereços, telefones e e-mails                               |
@@ -181,6 +181,17 @@ Links de reserva: `hbook.hsystem.com.br` (Raízes `companyId=5ce6f48cab41d424e0f
 **Carrossel de suítes**
 - Barra de rolagem nativa oculta; setas usam `scrollBy` e a barra de progresso é calculada no `onScroll`.
 
+**Diferenciais (janela em arco)**
+- Lista de 9 itens em `renderVals()` (`ben`): ícone, título, texto, foto e `alt`. O item ativo fica em `state.ben`; o anterior em `state.benPrev`, para a foto nova entrar por cima com `clip-path` (de baixo para cima) e leve zoom.
+- O contorno dourado do arco é um `path` SVG com `pathLength="9"`; `stroke-dasharray: n 9` marca o progresso. O contador mostra `nn / 09`.
+- Avanço automático a cada 6 s apenas com a seção visível (`IntersectionObserver`, limiar 35%) e com a aba ativa; pausa com o mouse sobre a seção; clique em um item reinicia a contagem. Com `prefers-reduced-motion` não há avanço automático.
+- Mobile: arco no topo com pontos de progresso, brasões em linha rolável (o ativo é centralizado), título e texto abaixo; deslizar o dedo sobre a foto troca o item.
+- As fotos de Boas-vindas, Café, Academia e Estacionamento são provisórias (fotos das suítes e fachadas); trocar pelos registros reais de cada serviço.
+
+**Carrossel de pizzas (Forneria)**
+- Mesmo padrão do carrossel de suítes (`pzRef`, `measurePz`, `prevPz`/`nextPz`), com 4 cards por vez no desktop, 3 no tablet e 1 com o próximo aparecendo no mobile.
+- Fotos e receitas vêm do cardápio digital (`cardapio-web-five.vercel.app`); a lista fica em `renderVals()` (`pz`). O link "Ver cardápio completo" abre o cardápio.
+
 **Mapa 3D**
 - `mapa-capivari.svg` é desenhado em um plano com `perspective` + `rotateX(48deg)`.
 - Zoom contínuo entre 0,8× e 3,5×: botões, duplo clique, pinça (pointer events), `wheel` + `ctrlKey` (pinch em trackpad no Chromium/Firefox) e `gesturechange` (Safari).
@@ -195,7 +206,7 @@ Links de reserva: `hbook.hsystem.com.br` (Raízes `companyId=5ce6f48cab41d424e0f
 - Botão flutuante (desktop, canto esquerdo) e botão da barra fixa (mobile) abrem um painel com as duas pousadas: Raízes `(12) 3669-3535` e Premium `(12) 3669-3536` (`api.whatsapp.com/send`).
 
 **Mobile**
-- Menu em tela cheia, barra fixa inferior com reserva das duas pousadas e WhatsApp, Rota em lista, benefícios em lista compacta.
+- Menu em tela cheia, barra fixa inferior com reserva das duas pousadas e WhatsApp, Rota em lista.
 
 ---
 
@@ -254,6 +265,7 @@ Todas as imagens publicadas estão em `site/assets/img/`:
 | `raizes-fachada-recorte.webp`, `premium-fachada-recorte.webp` | Recortes sem céu (efeito pop-out) |
 | `raizes-suite-*.jpg`, `premium-suite-*.jpg` | Fotos das suítes do site institucional |
 | `forneria-salao.webp`, `raizes-noite.png`, `raizes-fachada-rua.jpg`, `premium-fachada-noite.webp` | Site institucional |
+| `forneria-pizza-*.webp` | Fotos do cardápio digital da Forneria, em WebP de 800 px |
 | `logo-familia-dbiagy-claro.svg`, `logo-rota-dbiagy.svg` | Logos oficiais (estilos convertidos em atributos `fill`) |
 | `mapa-capivari.svg` | Gerado por `tools/mapa_osm.py` |
 

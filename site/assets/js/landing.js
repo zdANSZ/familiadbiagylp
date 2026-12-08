@@ -3,7 +3,7 @@ window.LANDING_PROPS = {"animarNuvens": true, "parallax": true, "animarScroll": 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { perfil: null, tab: 'raizes', faq: 0, px: 0, py: 0, z: 1.25, mx: 0, my: 0, drag: false, tl: 0, tw: 0.6, atStart: true, atEnd: false, idx: 1, canScroll: false, menu: false };
+    this.state = { perfil: null, tab: 'raizes', faq: 0, px: 0, py: 0, z: 1.25, mx: 0, my: 0, drag: false, tl: 0, tw: 0.6, atStart: true, atEnd: false, idx: 1, canScroll: false, menu: false, ben: 0, benPrev: -1, janAuto: false, janHold: false, pzl: 0, pzw: 0.5, pzStart: true, pzEnd: false, pzIdx: 1 };
     this._raf = null;
     this._mraf = null;
     this._drag = null;
@@ -51,6 +51,49 @@ class Component extends DCLogic {
       if ((doc || self) !== this.state.canScroll) this.setState({ canScroll: doc || self });
     };
     this.suitesRef = (el) => { this._suites = el; };
+    // Diferenciais: avança sozinho a cada 6 s enquanto a seção está visível; pausa com o mouse em cima; uma escolha manual reinicia a contagem
+    this.janRef = (el) => {
+      if (el === this._jan) return;
+      if (this._janIO) { this._janIO.disconnect(); this._janIO = null; }
+      this._jan = el;
+      if (!el || !window.IntersectionObserver) return;
+      this._janIO = new IntersectionObserver(([en]) => { this._janVis = en.isIntersecting; this.janTick(); }, { threshold: 0.35 });
+      this._janIO.observe(el);
+    };
+    this.janListRef = (el) => { this._janList = el; };
+    this.janGo = (i, manual) => {
+      const n = 9, cur = this.state.ben;
+      const nx = ((i % n) + n) % n;
+      if (nx === cur) return;
+      if (manual) { clearInterval(this._janInt); this._janInt = null; }
+      this.setState({ ben: nx, benPrev: cur }, () => { this.janScrollTab(); if (manual) this.janTick(); });
+    };
+    this.janScrollTab = () => {
+      const l = this._janList;
+      if (!l || l.scrollWidth <= l.clientWidth + 2) return;
+      const it = l.children[this.state.ben];
+      if (it) l.scrollTo({ left: it.offsetLeft - (l.clientWidth - it.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    this.janTick = () => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const run = !!this._janVis && !this.state.janHold && !reduce && document.visibilityState !== 'hidden';
+      if (!run) { clearInterval(this._janInt); this._janInt = null; }
+      else if (!this._janInt) this._janInt = setInterval(() => {
+        this.janGo(this.state.ben + 1);
+      }, 6000);
+      if (run !== this.state.janAuto) this.setState({ janAuto: run });
+    };
+    this.pzRef = (el) => { this._pz = el; };
+    this.measurePz = () => {
+      const el = this._pz; if (!el) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const w = el.scrollWidth ? el.clientWidth / el.scrollWidth : 1;
+      const p = max > 0 ? el.scrollLeft / max : 0;
+      const card = el.firstElementChild ? el.firstElementChild.getBoundingClientRect().width : 1;
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+      const pzIdx = Math.min(el.children.length, Math.round(el.scrollLeft / (card + gap)) + 1);
+      this.setState({ pzw: Math.min(1, w), pzl: (1 - Math.min(1, w)) * p, pzStart: el.scrollLeft < 4, pzEnd: el.scrollLeft > max - 4, pzIdx });
+    };
     this.measure = () => {
       const el = this._suites; if (!el) return;
       const max = el.scrollWidth - el.clientWidth;
@@ -62,7 +105,10 @@ class Component extends DCLogic {
     };
   }
   componentDidMount() {
-    this._t = setTimeout(() => { this.measure(); this.checkScroll(); }, 300);
+    this._t = setTimeout(() => { this.measure(); this.measurePz(); this.checkScroll(); }, 300);
+    window.addEventListener('resize', this.measurePz);
+    this.onVis = () => this.janTick();
+    document.addEventListener('visibilitychange', this.onVis);
     window.addEventListener('resize', this.measure);
     window.addEventListener('resize', this.checkScroll);
     // Revelação: o IntersectionObserver só é ativado no primeiro evento de scroll
@@ -106,6 +152,10 @@ class Component extends DCLogic {
     clearTimeout(this._t);
     window.removeEventListener('resize', this.measure);
     window.removeEventListener('resize', this.checkScroll);
+    window.removeEventListener('resize', this.measurePz);
+    document.removeEventListener('visibilitychange', this.onVis);
+    clearInterval(this._janInt);
+    if (this._janIO) this._janIO.disconnect();
     this.mapRef(null);
   }
   renderVals() {
@@ -124,17 +174,35 @@ class Component extends DCLogic {
     };
     // Ícones Font Awesome normalizados para viewBox 0 0 640 512 e centralizados via translate
     const center = (vb) => `translate(${(640 - Number(vb.split(' ')[2])) / 2} 0)`;
+    const PZ = { 'dbiagy-premium': 'assets/img/forneria-pizza-dbiagy-premium.webp', 'margherita-dbiagy': 'assets/img/forneria-pizza-margherita-dbiagy.webp', 'dbiagy-raizes': 'assets/img/forneria-pizza-dbiagy-raizes.webp', 'parma-al-limone': 'assets/img/forneria-pizza-parma-al-limone.webp', 'vila-capivari': 'assets/img/forneria-pizza-vila-capivari.webp', 'dmantiqueira': 'assets/img/forneria-pizza-dmantiqueira.webp', 'brie-geleia-pimenta': 'assets/img/forneria-pizza-brie-geleia-pimenta.webp', 'vila-inglesa': 'assets/img/forneria-pizza-vila-inglesa.webp' };
     const ben = [
-      ['cheers','Boas-vindas especiais','Água saborizada, comidinhas e espumante no check-in'],
-      ['coffee','Café da manhã até 12h','Sem pressa para começar o dia'],
-      ['bed','Abertura de cama','Todas as noites, tudo pronto para o seu descanso'],
-      ['temp','Conforto térmico','Suítes com calefação, isolamento acústico e piso aquecido no banheiro'],
-      ['gym','Academia 24h','Para manter a rotina durante a viagem'],
-      ['bike','Bicicletas elétricas','Para explorar o Capivari'],
-      ['ev','Estacionamento gratuito','Privativo, com recarga para carros elétricos e híbridos'],
-      ['heart','Pacotes românticos','Decoração e mimos especiais'],
-      ['signs','Rota D’Biagy','Curadoria de passeios, restaurantes e transfers']
-    ].map(([k, t, x]) => ({ tx: center(I[k][0]), d: I[k][1], t, x }));
+      ['cheers', 'Boas-vindas especiais', 'Água saborizada, comidinhas e espumante no check-in', 'assets/img/premium-fachada-noite.webp', 'Entrada da D’Biagy Premium com jardim e fontes'],
+      ['coffee', 'Café da manhã até 12h', 'Sem pressa para começar o dia', 'assets/img/premium-suite-master-varanda.jpg', 'Varanda de suíte com mesa e vista para o Capivari'],
+      ['bed', 'Abertura de cama', 'Todas as noites, tudo pronto para o seu descanso', 'assets/img/premium-suite-master.jpg', 'Suíte com cama arrumada e enxoval branco'],
+      ['temp', 'Conforto térmico', 'Suítes com calefação, isolamento acústico e piso aquecido no banheiro', 'assets/img/raizes-suite-lareira.jpg', 'Suíte da D’Biagy Raízes com lareira'],
+      ['gym', 'Academia 24h', 'Para manter a rotina durante a viagem', 'assets/img/premium-suite-luxo.jpg', 'Suíte da D’Biagy Premium'],
+      ['bike', 'Bicicletas elétricas', 'Para explorar o Capivari sem pressa', 'assets/img/raizes-fachada-rua.jpg', 'Rua do Capivari em frente à D’Biagy Raízes'],
+      ['ev', 'Estacionamento gratuito', 'Privativo, com recarga para carros elétricos e híbridos', 'assets/img/premium-fachada.jpg', 'Fachada da D’Biagy Premium'],
+      ['heart', 'Pacotes românticos', 'Decoração e mimos especiais para datas especiais', 'assets/img/raizes-suite-hidromassagem.jpg', 'Suíte com banheira de hidromassagem'],
+      ['signs', 'Rota D’Biagy', 'Curadoria de passeios, restaurantes e transfers', 'assets/img/raizes-noite.png', 'D’Biagy Raízes iluminada à noite']
+    ].map(([k, t, x, img, alt], i) => ({
+      tx: center(I[k][0]), d: I[k][1], t, x, img, alt,
+      on: i === s.ben ? 'true' : 'false',
+      cls: i === s.ben ? 'is-on' : '',
+      imgCls: i === s.ben ? 'is-on' : (i === s.benPrev ? 'is-prev' : ''),
+      pick: () => this.janGo(i, true)
+    }));
+    const pz = [
+      ['dbiagy-premium', "D'Biagy Premium", 'Mortadela italiana, stracciatella, pesto de manjericão, pistache e mel da Mantiqueira.', 'Assinatura da casa'],
+      ['margherita-dbiagy', "Margherita D'Biagy", 'Mozzarela de búfala, tomate confit, pesto de manjericão e parmesão.', ''],
+      ['dbiagy-raizes', "D'Biagy Raízes", 'Mozzarela de búfala, tomate confit, parma fatiado, rúcula baby e grana padano.', ''],
+      ['parma-al-limone', 'Parma al Limone', 'Stracciatella, parma e raspas de limão siciliano.', ''],
+      ['vila-capivari', 'Vila Capivari', 'Pepperoni, stracciatella, manjericão e mel apimentado.', ''],
+      ['dmantiqueira', "D'Mantiqueira", 'Queijo de cabra, pesto de rúcula e crispy de parma.', ''],
+      ['brie-geleia-pimenta', 'Brie & Geleia de Pimenta', 'Queijo brie, geleia de pimenta e farofa de bacon.', ''],
+      ['vila-inglesa', 'Vila Inglesa', 'Scamorza defumada, lombo defumado, geleia de pimenta e crocante de parma.', '']
+    ].map(([f, n, d, tag]) => ({ img: PZ[f], alt: `Pizza ${n} da Forneria D'Biagy`, n, d, tag }));
+
 
     const perfisBase = [
       { id: 'familia', label: 'Crianças' },
@@ -300,6 +368,28 @@ class Component extends DCLogic {
       premiumCls: fit ? (fit.main === 'p' ? 'is-match' : 'is-alt') : '',
       chipHint: fit ? 'As duas casas recebem você; veja o que cada uma oferece para esta viagem.' : 'Escolha uma opção e veja como cada pousada recebe você.',
       beneficios: ben,
+      janRef: this.janRef, janListRef: this.janListRef,
+      janCls: `${s.janAuto ? 'is-auto' : ''} ${s.janHold ? 'is-paused' : ''}`,
+      janCap: ben[s.ben].t, janTxt: ben[s.ben].x,
+      janNum: String(s.ben + 1).padStart(2, '0'), janTot: String(ben.length).padStart(2, '0'),
+      janDash: `${s.ben + 1} 9`,
+      janHold: () => { if (!this.state.janHold && window.matchMedia && window.matchMedia('(hover: hover)').matches) this.setState({ janHold: true }, () => this.janTick()); },
+      janFree: () => { if (this.state.janHold) this.setState({ janHold: false }, () => this.janTick()); },
+      janDown: (e) => { this._janX = e.clientX; this._janY = e.clientY; },
+      janUp: (e) => {
+        if (this._janX == null) return;
+        const dx = e.clientX - this._janX, dy = e.clientY - this._janY;
+        this._janX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) this.janGo(this.state.ben + (dx < 0 ? 1 : -1), true);
+      },
+      janCancel: () => { this._janX = null; },
+      pizzas: pz, pzRef: this.pzRef,
+      onPzScroll: () => this.measurePz(),
+      prevPz: () => { const el = this._pz; if (el) el.scrollBy({ left: -el.clientWidth * 0.8, behavior: 'smooth' }); },
+      nextPz: () => { const el = this._pz; if (el) el.scrollBy({ left: el.clientWidth * 0.8, behavior: 'smooth' }); },
+      pzL: `${(s.pzl * 100).toFixed(1)}%`, pzW: `${(s.pzw * 100).toFixed(1)}%`,
+      pzStart: s.pzStart, pzEnd: s.pzEnd,
+      pzCount: `${String(Math.min(s.pzIdx, pz.length)).padStart(2, '0')} / ${String(pz.length).padStart(2, '0')}`,
       tabR: isR ? 'is-on' : '', tabP: isR ? '' : 'is-on',
       tabROn: isR, tabPOn: !isR,
       showR: () => { if (this._suites) this._suites.scrollLeft = 0; this.setState({ tab: 'raizes' }, () => setTimeout(this.measure, 60)); },
