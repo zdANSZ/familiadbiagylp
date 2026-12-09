@@ -2,7 +2,7 @@
 
 Uso: python tools/og_image.py site/assets/img <pasta-com-fontes-ttf> site/og.jpg
 Fontes: Kreon[wght].ttf, Raleway[wght].ttf e AveriaSerifLibre-LightItalic.ttf (Google Fonts, OFL), salvas como Kreon.ttf, Raleway.ttf e AveriaLI.ttf."""
-import sys, math
+import os, sys, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 A, FONTS, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -27,11 +27,15 @@ ImageDraw.Draw(glow).ellipse((560, -260, 1460, 640), fill=255)
 glow = glow.filter(ImageFilter.GaussianBlur(160))
 img = Image.composite(Image.new('RGB', (W, H), (20, 97, 77)), img, glow)
 d = ImageDraw.Draw(img, 'RGBA')
-# pattern de arcos do brandbook (opacidade baixa)
-for row in range(0, H + 40, 34):
-    off = 22 if (row // 34) % 2 else 0
-    for col in range(-44, W + 44, 44):
-        d.arc((col + off - 22, row - 22, col + off + 22, row + 22), 180, 360, fill=(245, 238, 210, 16), width=2)
+# pattern oficial do Brand Book (pág. 42): ladrilho sem emenda em tools/data, opacidade baixa
+TILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'pattern-brandbook-tile.png')
+tile = Image.open(TILE).convert('L').point(lambda v: v * 0.075)
+pat = Image.new('L', (W, H), 0)
+for ty in range(-40, H, tile.height):
+    for tx in range(-30, W, tile.width):
+        pat.paste(tile, (tx, ty))
+img = Image.composite(Image.new('RGB', (W, H), CREME), img, pat)
+d = ImageDraw.Draw(img, 'RGBA')
 
 
 def arch(photo, w, h, cx_frac, top_frac):
